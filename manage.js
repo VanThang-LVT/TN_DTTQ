@@ -123,6 +123,10 @@
     const form = $('#single-form');
     const nameEl = $('#single-name');
     const saluteEl = $('#single-salute');
+    const saluteDd = $('#salute-dd');
+    const saluteTrigger = $('#salute-trigger');
+    const saluteValue = $('#salute-value');
+    const saluteMenu = $('#salute-menu');
     const resultEl = $('#result');
     const resultNameEl = $('#result-name');
     const resultSaluteEl = $('#result-salute');
@@ -132,6 +136,42 @@
     const previewLink = $('#btn-preview');
 
     let current = null;
+
+    // Dropdown lời xưng hô tùy chỉnh (không bị tràn màn hình điện thoại)
+    function setDdOpen(open) {
+      if (!saluteDd || !saluteTrigger || !saluteMenu) return;
+      saluteDd.classList.toggle('is-open', open);
+      saluteTrigger.setAttribute('aria-expanded', open ? 'true' : 'false');
+      saluteMenu.hidden = !open;
+    }
+
+    if (saluteDd && saluteTrigger && saluteMenu) {
+      const options = Array.from(saluteMenu.querySelectorAll('[role="option"]'));
+
+      saluteTrigger.addEventListener('click', (e) => {
+        e.stopPropagation();
+        setDdOpen(saluteMenu.hidden);
+      });
+
+      options.forEach((opt) => {
+        opt.addEventListener('click', () => {
+          const val = opt.dataset.value || opt.textContent.trim();
+          saluteEl.value = val;
+          saluteValue.textContent = val;
+          options.forEach((o) => o.setAttribute('aria-selected', o === opt ? 'true' : 'false'));
+          setDdOpen(false);
+          saluteTrigger.focus();
+        });
+      });
+
+      document.addEventListener('click', (e) => {
+        if (!saluteDd.contains(e.target)) setDdOpen(false);
+      });
+
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') setDdOpen(false);
+      });
+    }
 
     lockBtn.addEventListener('click', lock);
 

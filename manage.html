@@ -61,14 +61,28 @@
             <input id="single-name" class="input" type="text" maxlength="80" placeholder="Ví dụ: Minh Anh, Chị Lan, Gia đình bác Tư...">
           </div>
           <div class="field">
-            <label for="single-salute">Lời xưng hô trên thiệp</label>
-            <select id="single-salute" class="select">
-              <option value="Thân mời">Thân mời</option>
-              <option value="Kính mời">Kính mời</option>
-              <option value="Thương mời">Thương mời</option>
-              <option value="Mời bạn">Mời bạn</option>
-              <option value="Gửi">Gửi</option>
-            </select>
+            <span class="field-lbl" id="salute-label">Lời xưng hô trên thiệp</span>
+            <div class="dd" id="salute-dd">
+              <input type="hidden" id="single-salute" value="Thân mời">
+              <button
+                type="button"
+                class="dd-trigger"
+                id="salute-trigger"
+                aria-haspopup="listbox"
+                aria-expanded="false"
+                aria-labelledby="salute-label salute-value"
+              >
+                <span id="salute-value">Thân mời</span>
+                <svg class="dd-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg>
+              </button>
+              <ul class="dd-menu" id="salute-menu" role="listbox" aria-labelledby="salute-label" hidden>
+                <li role="option" aria-selected="true" data-value="Thân mời">Thân mời</li>
+                <li role="option" aria-selected="false" data-value="Kính mời">Kính mời</li>
+                <li role="option" aria-selected="false" data-value="Thương mời">Thương mời</li>
+                <li role="option" aria-selected="false" data-value="Mời bạn">Mời bạn</li>
+                <li role="option" aria-selected="false" data-value="Gửi">Gửi</li>
+              </ul>
+            </div>
           </div>
         </div>
         <button type="submit" class="btn">Tạo link mời</button>

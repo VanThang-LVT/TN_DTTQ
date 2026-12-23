@@ -332,7 +332,7 @@
     mapBtn.addEventListener('click', () => {
       const box = mapBtn.closest('.c-map');
       if (!box) return;
-      const raw = (box.dataset.q || '10.80485,106.71676').trim();
+      const raw = (box.dataset.q || 'Trường Đại học Giao thông vận tải TP.HCM, 02 Võ Oanh').trim();
       const q = /^-?\d+(\.\d+)?,-?\d+(\.\d+)?$/.test(raw) ? raw : encodeURIComponent(raw);
       box.innerHTML = `<iframe title="Bản đồ Trường ĐH GTVT TP.HCM" allowfullscreen src="https://www.google.com/maps?q=${q}&amp;hl=vi&amp;z=16&amp;output=embed"></iframe>`;
     });

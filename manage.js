@@ -74,6 +74,7 @@
   const pinForm = $('#pin-form');
   const pinInput = $('#pin-input');
   const pinErr = $('#pin-err');
+  let initialized = false;
 
   function unlock() {
     gate.hidden = true;
@@ -108,13 +109,6 @@
     });
   }
 
-  try {
-    if (sessionStorage.getItem(SESSION_KEY) === '1') {
-      unlock();
-    }
-  } catch {}
-
-  let initialized = false;
   function initApp() {
     if (initialized) return;
     initialized = true;
@@ -207,4 +201,11 @@
       copyText(buildMessage(current.name, current.salute, current.link), `Đã copy lời mời ${current.name}!`);
     });
   }
+
+  // Tự mở khóa nếu đã nhập PIN trong phiên hiện tại
+  try {
+    if (sessionStorage.getItem(SESSION_KEY) === '1') {
+      unlock();
+    }
+  } catch {}
 })();

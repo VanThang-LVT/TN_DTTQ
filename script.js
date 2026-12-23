@@ -332,8 +332,9 @@
     mapBtn.addEventListener('click', () => {
       const box = mapBtn.closest('.c-map');
       if (!box) return;
-      const q = encodeURIComponent(box.dataset.q || INVITE.loc || '');
-      box.innerHTML = `<iframe title="Bản đồ địa điểm" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://maps.google.com/maps?q=${q}&t=&z=16&ie=UTF8&iwloc=&output=embed"></iframe>`;
+      const raw = (box.dataset.q || '10.80485,106.71676').trim();
+      const q = /^-?\d+(\.\d+)?,-?\d+(\.\d+)?$/.test(raw) ? raw : encodeURIComponent(raw);
+      box.innerHTML = `<iframe title="Bản đồ Trường ĐH GTVT TP.HCM" allowfullscreen src="https://www.google.com/maps?q=${q}&amp;hl=vi&amp;z=16&amp;output=embed"></iframe>`;
     });
   }
 

@@ -1,0 +1,569 @@
+/* ==========================================================================
+   Trang quản lý link mời tên riêng — Chỉ dành cho chủ thiệp
+   ========================================================================== */
+
+:root {
+  --bg: #111214;
+  --sf: #1c1d21;
+  --sf-2: #24262c;
+  --ink: #ffffff;
+  --soft: #b5b5bd;
+  --ac: #f2d39a;
+  --ac-ink: #171410;
+  --ok: #34d399;
+  --warn: #fbbf24;
+  --err: #f87171;
+  --line: rgba(255, 255, 255, .12);
+  --tint: rgba(242, 211, 154, .12);
+  --serif: 'Cormorant Garamond', 'Playfair Display', Georgia, serif;
+  --script: 'Dancing Script', cursive;
+  --sans: 'Be Vietnam Pro', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --r: 18px;
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background:
+    radial-gradient(60% 45% at 15% 0%, rgba(242, 211, 154, .14), transparent 70%),
+    radial-gradient(50% 40% at 90% 100%, rgba(242, 211, 154, .1), transparent 70%),
+    var(--bg);
+  color: var(--ink);
+  font: 400 15px/1.55 var(--sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+a {
+  color: inherit;
+}
+
+button, input, select, textarea {
+  font: inherit;
+  color: inherit;
+}
+
+svg {
+  width: 17px;
+  height: 17px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.9;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  flex: none;
+}
+
+/* ---- Màn hình khóa mã PIN ---- */
+.gate {
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+}
+
+.gate-card {
+  width: min(400px, 100%);
+  padding: 36px 28px 30px;
+  border-radius: 24px;
+  background: var(--sf);
+  border: 1px solid rgba(242, 211, 154, .28);
+  box-shadow: 0 28px 70px rgba(0, 0, 0, .5);
+  text-align: center;
+}
+
+.gate-seal {
+  width: 62px;
+  height: 62px;
+  margin: 0 auto 14px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: radial-gradient(circle at 32% 28%, #fce9be, #d4a652 58%, #8f651f);
+  color: #21180b;
+  font: 700 24px/1 var(--serif);
+  box-shadow: 0 8px 22px rgba(0, 0, 0, .4), inset 0 0 0 3px rgba(255, 255, 255, .25);
+}
+
+.gate-eyebrow {
+  margin: 0;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: .28em;
+  text-transform: uppercase;
+  color: var(--ac);
+}
+
+.gate-card h1 {
+  margin: 6px 0 8px;
+  font: 700 32px/1.15 var(--script);
+}
+
+.gate-sub {
+  margin: 0 0 20px;
+  font-size: 14px;
+  color: var(--soft);
+}
+
+.gate-form {
+  display: grid;
+  gap: 12px;
+}
+
+.gate-input {
+  width: 100%;
+  padding: 13px 16px;
+  border-radius: 14px;
+  border: 1px solid var(--line);
+  background: var(--bg);
+  text-align: center;
+  font-size: 18px;
+  letter-spacing: .25em;
+  outline: none;
+  transition: border-color .15s, box-shadow .15s;
+}
+
+.gate-input:focus {
+  border-color: var(--ac);
+  box-shadow: 0 0 0 4px var(--tint);
+}
+
+.gate-err {
+  margin: 2px 0 0;
+  min-height: 1.3em;
+  font-size: 13.5px;
+  color: var(--err);
+}
+
+.gate-hint {
+  margin: 14px 0 0;
+  font-size: 12.5px;
+  color: var(--soft);
+}
+
+/* ---- Bố cục trang quản lý ---- */
+.wrap {
+  max-width: 980px;
+  margin: 0 auto;
+  padding: 20px 16px 64px;
+}
+
+.topbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding-bottom: 18px;
+  margin-bottom: 18px;
+  border-bottom: 1px solid var(--line);
+}
+
+.brand small {
+  display: block;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: .22em;
+  text-transform: uppercase;
+  color: var(--ac);
+}
+
+.brand h1 {
+  margin: 2px 0 0;
+  font: 700 clamp(26px, 5vw, 34px)/1.15 var(--script);
+}
+
+.top-acts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+/* ---- Thống kê ---- */
+.stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+  margin-bottom: 16px;
+}
+
+.stat {
+  padding: 14px 16px;
+  border-radius: var(--r);
+  background: var(--sf);
+  border: 1px solid var(--line);
+}
+
+.stat b {
+  display: block;
+  font: 700 28px/1.1 var(--sans);
+  color: var(--ac);
+}
+
+.stat.is-sent b {
+  color: var(--ok);
+}
+
+.stat.is-pending b {
+  color: var(--warn);
+}
+
+.stat small {
+  font-size: 12.5px;
+  color: var(--soft);
+}
+
+/* ---- Thẻ khối ---- */
+.card {
+  padding: 20px;
+  border-radius: var(--r);
+  background: var(--sf);
+  border: 1px solid var(--line);
+  margin-bottom: 16px;
+}
+
+.card h2 {
+  margin: 0 0 6px;
+  font-size: 17px;
+  font-weight: 700;
+}
+
+.card-sub {
+  margin: 0 0 14px;
+  font-size: 13.5px;
+  color: var(--soft);
+}
+
+/* ---- Form & Ô nhập ---- */
+.field {
+  display: grid;
+  gap: 6px;
+  margin-bottom: 12px;
+}
+
+.field label {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--soft);
+}
+
+.input,
+.select,
+.textarea {
+  width: 100%;
+  padding: 11px 14px;
+  border-radius: 12px;
+  border: 1px solid var(--line);
+  background: var(--bg);
+  outline: none;
+  font-size: 15px;
+  transition: border-color .15s, box-shadow .15s;
+}
+
+.textarea {
+  min-height: 92px;
+  resize: vertical;
+  line-height: 1.5;
+}
+
+.input:focus,
+.select:focus,
+.textarea:focus {
+  border-color: var(--ac);
+  box-shadow: 0 0 0 3px var(--tint);
+}
+
+.grid-2 {
+  display: grid;
+  grid-template-columns: 1fr 220px;
+  gap: 12px;
+}
+
+@media (max-width: 640px) {
+  .grid-2 {
+    grid-template-columns: 1fr;
+  }
+}
+
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+}
+
+.row-between {
+  justify-content: space-between;
+}
+
+/* ---- Tabs chế độ thêm ---- */
+.seg {
+  display: inline-flex;
+  padding: 4px;
+  gap: 4px;
+  border-radius: 12px;
+  background: var(--bg);
+  border: 1px solid var(--line);
+  margin-bottom: 14px;
+}
+
+.seg button {
+  border: 0;
+  background: none;
+  padding: 7px 14px;
+  border-radius: 9px;
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--soft);
+  cursor: pointer;
+}
+
+.seg button.is-on {
+  background: var(--sf-2);
+  color: var(--ac);
+}
+
+/* ---- Nút ---- */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  min-height: 42px;
+  padding: 0 18px;
+  border-radius: 999px;
+  border: 1px solid var(--ac);
+  background: var(--ac);
+  color: var(--ac-ink);
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+  transition: transform .15s, opacity .15s, border-color .15s, background .15s;
+}
+
+.btn:hover {
+  transform: translateY(-1px);
+}
+
+.btn-ghost {
+  background: transparent;
+  color: var(--ink);
+  border-color: var(--line);
+}
+
+.btn-ghost:hover {
+  border-color: var(--ac);
+  color: var(--ac);
+}
+
+.btn-danger {
+  background: transparent;
+  color: var(--err);
+  border-color: rgba(248, 113, 113, .3);
+}
+
+.btn-danger:hover {
+  border-color: var(--err);
+  background: rgba(248, 113, 113, .08);
+}
+
+.btn-sm {
+  min-height: 36px;
+  padding: 0 12px;
+  font-size: 13px;
+}
+
+@media (max-width: 640px) {
+  .btn, .btn-sm {
+    min-height: 44px;
+  }
+}
+
+/* ---- Bộ lọc danh sách ---- */
+.toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 14px;
+}
+
+.search {
+  flex: 1 1 220px;
+  min-width: 0;
+}
+
+.tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.tab {
+  border: 1px solid var(--line);
+  background: var(--bg);
+  color: var(--soft);
+  padding: 6px 13px;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.tab.is-on {
+  background: var(--ac);
+  color: var(--ac-ink);
+  border-color: var(--ac);
+}
+
+/* ---- Danh sách khách ---- */
+.result {
+  margin-top: 18px;
+  padding: 16px;
+  border-radius: 15px;
+  background: var(--bg);
+  border: 1px solid rgba(242, 211, 154, .32);
+  display: grid;
+  gap: 10px;
+}
+
+.guest-list {
+  display: grid;
+  gap: 10px;
+}
+
+.guest-item {
+  padding: 14px 16px;
+  border-radius: 15px;
+  background: var(--bg);
+  border: 1px solid var(--line);
+  display: grid;
+  gap: 10px;
+}
+
+.guest-item.is-sent {
+  border-color: rgba(52, 211, 153, .32);
+}
+
+.guest-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.guest-info {
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.guest-check {
+  width: 20px;
+  height: 20px;
+  accent-color: var(--ok);
+  cursor: pointer;
+  flex: none;
+}
+
+.guest-name {
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.guest-salute {
+  font-size: 12px;
+  padding: 2px 9px;
+  border-radius: 999px;
+  background: var(--tint);
+  color: var(--ac);
+  font-weight: 600;
+}
+
+.pill {
+  font-size: 11.5px;
+  font-weight: 600;
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: rgba(251, 191, 36, .14);
+  color: var(--warn);
+}
+
+.pill.is-sent {
+  background: rgba(52, 211, 153, .14);
+  color: var(--ok);
+}
+
+.guest-url {
+  font-size: 12.5px;
+  color: var(--soft);
+  padding: 8px 11px;
+  border-radius: 10px;
+  background: var(--sf);
+  border: 1px solid var(--line);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
+
+.guest-acts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+}
+
+.empty {
+  text-align: center;
+  padding: 32px 14px;
+  color: var(--soft);
+  font-size: 14px;
+  border: 1px dashed var(--line);
+  border-radius: 14px;
+}
+
+/* ---- Ghi chú hướng dẫn ---- */
+.note {
+  padding: 13px 15px;
+  border-radius: 14px;
+  background: rgba(242, 211, 154, .08);
+  border: 1px solid rgba(242, 211, 154, .24);
+  font-size: 13.5px;
+  color: #e8dcc5;
+  line-height: 1.55;
+}
+
+.note code {
+  background: rgba(0, 0, 0, .35);
+  padding: 1px 6px;
+  border-radius: 6px;
+  color: var(--ac);
+}
+
+/* ---- Toast ---- */
+.toast {
+  position: fixed;
+  left: 50%;
+  bottom: 24px;
+  translate: -50% 0;
+  z-index: 60;
+  max-width: calc(100vw - 32px);
+  padding: 11px 20px;
+  border-radius: 999px;
+  background: var(--ac);
+  color: var(--ac-ink);
+  font-size: 14px;
+  font-weight: 600;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, .45);
+}
